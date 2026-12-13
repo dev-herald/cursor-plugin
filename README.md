@@ -40,7 +40,7 @@ Example prompts:
 ```text
 .cursor-plugin/plugin.json   Plugin manifest
 .mcp.json                    Hosted MCP server URL
-assets/logo.svg              Marketplace logo
+assets/logo.png              Marketplace logo
 ```
 
 `.cursor-plugin/plugin.json` sets `mcpServers` to `.mcp.json` so Cursor loads that file.

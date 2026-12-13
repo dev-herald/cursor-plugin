@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
-  <title id="title">Dev Herald</title>
-  <desc id="desc">Banner mark for the Dev Herald Cursor plugin.</desc>
-  <rect width="128" height="128" rx="28" fill="#142033"/>
-  <path d="M24 34h80v16H24z" fill="#F4F7FB"/>
-  <path d="M24 50h64l-10 18H24z" fill="#3DDC97"/>
-  <path d="M32 80h52v8H32z" fill="#F4F7FB"/>
-  <circle cx="96" cy="84" r="10" fill="#3DDC97"/>
-</svg>
