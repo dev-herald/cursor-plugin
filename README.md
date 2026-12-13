@@ -1,34 +1,46 @@
-# Cursor plugin template
+# Dev Herald
 
-Build and publish Cursor Marketplace plugins from a single repo.
+Cursor Marketplace plugin for [Dev Herald](https://dev-herald.com). It connects Cursor to the hosted Dev Herald MCP server. This repository does not contain the Dev Herald application.
 
-Two starter plugins are included:
+## Install from the Cursor Marketplace
 
-- **starter-simple**: rules and skills only
-- **starter-advanced**: rules, skills, agents, commands, hooks, MCP, and scripts
+1. Open the Cursor Marketplace.
+2. Search for **Dev Herald**.
+3. Install the plugin.
+4. When Cursor connects, sign in to Dev Herald and approve **one workspace**.
 
-## Getting started
+After that, the server is available in chats where MCP is enabled. If you belong to more than one workspace, the consent screen asks which organization to use. With one workspace, that workspace is selected automatically.
 
-[Use this template](https://github.com/cursor/plugin-template/generate) to create a new repository, then customize:
+To switch workspaces later, remove the server and install it again, then pick a different organization.
 
-1. `.cursor-plugin/marketplace.json`: set marketplace `name`, `owner`, and `metadata`.
-2. `plugins/*/.cursor-plugin/plugin.json`: set `name` (lowercase kebab-case), `displayName`, `author`, `description`, `keywords`, `license`, and `version`.
-3. Replace placeholder rules, skills, agents, commands, hooks, scripts, and logos.
+Manual setup for the same server, including other editors, is documented at [dev-herald.com/docs/mcp](https://dev-herald.com/docs/mcp).
 
-To add more plugins, see `docs/add-a-plugin.md`.
+## What the MCP does
 
-## Single plugin vs multi-plugin
+The server is hosted at `https://dev-herald.com/api/mcp`. It speaks Streamable HTTP and signs you in with OAuth 2.1. Project API keys are not used.
 
-This template defaults to **multi-plugin** (multiple plugins in one repo).
+In the workspace you authorize, an agent can:
 
-For a **single plugin**, move your plugin folder contents to the repository root, keep one `.cursor-plugin/plugin.json`, and remove `.cursor-plugin/marketplace.json`.
+- Read health reports: CVEs, unused code, bundle metrics, and related CI signals
+- List projects in that workspace
+- Create initiatives on those projects
 
-## Submission checklist
+You need a Dev Herald account. Health-report questions need health reports running in CI. Creating an initiative needs a project in the authorized workspace.
 
-- Each plugin has a valid `.cursor-plugin/plugin.json`.
-- Plugin names are unique, lowercase, and kebab-case.
-- `.cursor-plugin/marketplace.json` entries map to real plugin folders.
-- All frontmatter metadata is present in rule, skill, agent, and command files.
-- Logos are committed and referenced with relative paths.
-- `node scripts/validate-template.mjs` passes.
-- Repository link is ready for submission to the Cursor team (Slack or `kniparko@anysphere.com`).
+Example prompts:
+
+- “What CVEs are open on our web app?”
+- “Show unused dependencies from the latest health run for the API service.”
+- “Which bundle routes regressed since the last report?”
+- “List the projects in this workspace.”
+- “Create an initiative on the web app to track remaining Emotion usages, targeting zero.”
+
+## Plugin contents
+
+```text
+.cursor-plugin/plugin.json   Plugin manifest
+.mcp.json                    Hosted MCP server URL
+assets/logo.svg              Marketplace logo
+```
+
+`.cursor-plugin/plugin.json` sets `mcpServers` to `.mcp.json` so Cursor loads that file.
