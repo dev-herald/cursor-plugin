@@ -21,19 +21,27 @@ The server is hosted at `https://dev-herald.com/api/mcp`. It speaks Streamable H
 
 In the workspace you authorize, an agent can:
 
-- Read health reports: CVEs, unused code, bundle metrics, and related CI signals
+- Find, list, and read health reports: CVEs, unused code, bundle metrics, and related CI signals
+- List generated release notes for a project
+- Read the pull request standards saved for a project
 - List projects in that workspace
-- Create initiatives on those projects
+- List, read, create, and update initiatives on those projects
 
-You need a Dev Herald account. Health-report questions need health reports running in CI. Creating an initiative needs a project in the authorized workspace.
+Reading reports, notes, standards, projects, and initiatives does not change saved data. Creating an initiative adds one. Updating an initiative replaces its saved definition.
+
+You need a Dev Herald account. Health-report questions need health reports running in CI. Creating or updating an initiative needs a project in the authorized workspace.
 
 Example prompts:
 
 - “What CVEs are open on our web app?”
 - “Show unused dependencies from the latest health run for the API service.”
 - “Which bundle routes regressed since the last report?”
+- “Summarize health findings across our projects in this workspace.”
+- “Show the latest release notes for the API service.”
+- “What pull request title rules does the web app use?”
 - “List the projects in this workspace.”
 - “Create an initiative on the web app to track remaining Emotion usages, targeting zero.”
+- “Update the Emotion initiative on the web app so the remaining-occurrences target is zero.”
 
 ## Plugin contents
 

@@ -1,8 +1,8 @@
 {
   "name": "dev-herald",
   "displayName": "Dev Herald",
-  "version": "0.1.0",
-  "description": "Read Dev Herald health reports and create initiatives from Cursor. Connects to the hosted Dev Herald MCP server with OAuth.",
+  "version": "0.1.1",
+  "description": "Read Dev Herald health reports, release notes, and pull request standards, and create or update initiatives from Cursor. Connects to the hosted MCP server with OAuth.",
   "author": {
     "name": "DevHerald"
   },
@@ -13,6 +13,8 @@
     "dev-herald",
     "mcp",
     "health-reports",
+    "release-notes",
+    "pull-requests",
     "security",
     "cve",
     "initiatives"
